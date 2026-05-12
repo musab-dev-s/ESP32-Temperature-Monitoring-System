@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "author": "مصعب سيف كرتون",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -110.36, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -80.4,
+      "left": 80.6,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -80.4,
+      "left": 109.4,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -14.4,
+      "left": 95.45,
+      "rotate": 90,
+      "attrs": { "value": "300" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -14.4,
+      "left": 66.65,
+      "rotate": 90,
+      "attrs": { "value": "300" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -84,
+      "left": 174.6,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 237.9,
+      "left": -224.4,
+      "rotate": 180,
+      "attrs": { "temperature": "46.9" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "led2:A", "esp:22", "green", [ "v86.4", "h-144" ] ],
+    [ "led1:A", "esp:23", "green", [ "v76.8", "h-115.2" ] ],
+    [ "led2:C", "r1:1", "green", [ "v9.6", "h0.4" ] ],
+    [ "r1:2", "esp:GND.2", "green", [ "v8.4", "h-134.4" ] ],
+    [ "led1:C", "r2:1", "green", [ "v9.6", "h0.4" ] ],
+    [ "r2:2", "esp:GND.2", "green", [ "v8.4", "h-105.6" ] ],
+    [ "bz1:1", "esp:GND.2", "green", [ "v28.8", "h-211.2" ] ],
+    [ "bz1:2", "esp:21", "green", [ "v76.8", "h-221.2" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v-211.2", "h76.8" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "v-28.8", "h47.9", "v105.6", "h192", "v-163.2" ] ]
+  ],
+  "dependencies": {}
+}
